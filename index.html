@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Task Manager</h1>
+    <button id="theme" type="button" aria-label="Toggle dark mode">Theme</button>
+  </header>
+  <p class="sub" id="sub"></p>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="stats" id="stats"></div>
+
+  <form id="form">
+    <input id="title" placeholder="Task title" required maxlength="120" aria-label="Task title">
+    <textarea id="notes" rows="2" placeholder="Notes (optional)" aria-label="Notes"></textarea>
+    <div class="grid">
+      <input id="cat" list="cats" placeholder="Category" maxlength="30" aria-label="Category">
+      <datalist id="cats"></datalist>
+      <select id="pri" aria-label="Priority">
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <input id="due" type="date" aria-label="Due date">
+    </div>
+    <div class="actions">
+      <button id="save" type="submit" class="primary">Add task</button>
+      <button id="cancel" type="button" hidden>Cancel edit</button>
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+    <select id="catFilter" aria-label="Filter by category"></select>
+    <select id="sort" aria-label="Sort tasks">
+      <option value="smart">Sort: Priority</option>
+      <option value="due">Sort: Due date</option>
+      <option value="new">Sort: Newest</option>
+      <option value="az">Sort: A to Z</option>
+    </select>
+  </div>
+  <div class="filters" id="filters">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="active" aria-pressed="false">Active</button>
+    <button data-f="done" aria-pressed="false">Done</button>
+  </div>
+
+  <ul id="list"></ul>
+
+  <footer>
+    <span id="count"></span>
+    <span class="links">
+      <button id="undo" type="button" hidden>Undo delete</button>
+      <button id="clear" type="button">Clear completed</button>
+      <button id="export" type="button">Export</button>
+      <button id="import" type="button">Import</button>
+      <input id="file" type="file" accept="application/json" hidden>
+    </span>
+  </footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
